@@ -1,0 +1,282 @@
+﻿<Window x:Class="KolekcjaPlytApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="System Obsługi Kolekcji i Wypożyczalni Płyt" Height="700" Width="1100" WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <TabControl TabStripPlacement="Left" Margin="10" FontSize="14" Background="#FAFAFA">
+
+            <TabItem Header="💿 Albumy" Padding="15">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="5*" />
+                        <ColumnDefinition Width="3*" />
+                    </Grid.ColumnDefinitions>
+                    <GroupBox Header="Lista Albumów" Margin="0,0,10,0">
+                        <DataGrid x:Name="dgAlbumy" AutoGenerateColumns="False" IsReadOnly="True" SelectionChanged="dgAlbumy_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding IdAlbumu}" Width="40"/>
+                                <DataGridTextColumn Header="Tytuł" Binding="{Binding Tytul}" Width="*"/>
+                                <DataGridTextColumn Header="Rok" Binding="{Binding RokPublikacji}" Width="60"/>
+                                <DataGridTextColumn Header="Artysta" Binding="{Binding IdArtystyNavigation.Nazwa}" Width="130"/>
+                                <DataGridTextColumn Header="Wytwórnia" Binding="{Binding IdWytworniNavigation.Nazwa, TargetNullValue='(Brak wytwórni)'}" Width="130"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </GroupBox>
+                    <GroupBox Header="Szczegóły" Grid.Column="1">
+                        <StackPanel Margin="10">
+                            <TextBlock Text="Tytuł:" FontWeight="Bold" />
+                            <TextBox x:Name="txtTytulAlbumu" Margin="0,5,0,10" Height="25"/>
+                            <TextBlock Text="Rok:" FontWeight="Bold" />
+                            <TextBox x:Name="txtRokAlbumu" Margin="0,5,0,10" Height="25"/>
+                            <TextBlock Text="Artysta:" FontWeight="Bold" />
+                            <ComboBox x:Name="cmbArtysta" Margin="0,5,0,10" DisplayMemberPath="Nazwa" SelectedValuePath="IdArtysty" Height="25"/>
+                            <TextBlock Text="Wytwórnia:" FontWeight="Bold" />
+                            <ComboBox x:Name="cmbWytwornia" Margin="0,5,0,15" DisplayMemberPath="Nazwa" SelectedValuePath="IdWytworni" Height="25"/>
+                            <Button Content="Zapisz Nowy" Click="BtnDodajAlbum_Click" Background="#D4EDDA" Margin="0,0,0,5" Height="30"/>
+                            <Button Content="Zaktualizuj" Click="BtnEdytujAlbum_Click" Background="#D1ECF1" Margin="0,0,0,5" Height="30"/>
+                            <Button Content="Usuń" Click="BtnUsunAlbum_Click" Background="#F8D7DA" Height="30"/>
+                        </StackPanel>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="🎤 Artyści" Padding="15">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+                    <DataGrid x:Name="dgArtysci" AutoGenerateColumns="False" IsReadOnly="True" SelectionChanged="dgArtysci_SelectionChanged" Margin="0,0,10,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding IdArtysty}" Width="50"/>
+                            <DataGridTextColumn Header="Nazwa Artysty" Binding="{Binding Nazwa}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Column="1" Margin="10">
+                        <TextBlock Text="Nazwa Artysty:" FontWeight="Bold"/>
+                        <TextBox x:Name="txtNazwaArtysty" Margin="0,5,0,15" Height="25"/>
+                        <Button Content="Zapisz Nowy" Click="BtnDodajArtyste_Click" Background="#D4EDDA" Margin="0,0,0,5" Height="30"/>
+                        <Button Content="Zaktualizuj" Click="BtnEdytujArtyste_Click" Background="#D1ECF1" Margin="0,0,0,5" Height="30"/>
+                        <Button Content="Usuń" Click="BtnUsunArtyste_Click" Background="#F8D7DA" Height="30"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="🏢 Wytwórnie" Padding="15">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+                    <DataGrid x:Name="dgWytwornie" AutoGenerateColumns="False" IsReadOnly="True" SelectionChanged="dgWytwornie_SelectionChanged" Margin="0,0,10,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding IdWytworni}" Width="50"/>
+                            <DataGridTextColumn Header="Nazwa Wytwórni" Binding="{Binding Nazwa}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Column="1" Margin="10">
+                        <TextBlock Text="Nazwa Wytwórni:" FontWeight="Bold"/>
+                        <TextBox x:Name="txtNazwaWytworni" Margin="0,5,0,15" Height="25"/>
+                        <Button Content="Zapisz Nowy" Click="BtnDodajWytwornie_Click" Background="#D4EDDA" Margin="0,0,0,5" Height="30"/>
+                        <Button Content="Zaktualizuj" Click="BtnEdytujWytwornie_Click" Background="#D1ECF1" Margin="0,0,0,5" Height="30"/>
+                        <Button Content="Usuń" Click="BtnUsunWytwornie_Click" Background="#F8D7DA" Height="30"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="🎸 Gatunki" Padding="15">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+                    <DataGrid x:Name="dgGatunki" AutoGenerateColumns="False" IsReadOnly="True" SelectionChanged="dgGatunki_SelectionChanged" Margin="0,0,10,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding IdGatunku}" Width="50"/>
+                            <DataGridTextColumn Header="Nazwa Gatunku" Binding="{Binding Nazwa}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Column="1" Margin="10">
+                        <TextBlock Text="Nazwa Gatunku:" FontWeight="Bold"/>
+                        <TextBox x:Name="txtNazwaGatunku" Margin="0,5,0,15" Height="25"/>
+                        <Button Content="Zapisz Nowy" Click="BtnDodajGatunek_Click" Background="#D4EDDA" Margin="0,0,0,5" Height="30"/>
+                        <Button Content="Zaktualizuj" Click="BtnEdytujGatunek_Click" Background="#D1ECF1" Margin="0,0,0,5" Height="30"/>
+                        <Button Content="Usuń" Click="BtnUsunGatunek_Click" Background="#F8D7DA" Height="30"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="🎵 Utwory" Padding="15">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+                    <DataGrid x:Name="dgUtwory" AutoGenerateColumns="False" IsReadOnly="True" SelectionChanged="dgUtwory_SelectionChanged" Margin="0,0,10,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding IdUtworu}" Width="50"/>
+                            <DataGridTextColumn Header="Tytuł Utworu" Binding="{Binding Tytul}" Width="*"/>
+                            <DataGridTextColumn Header="Pochodzi z Albumu" Binding="{Binding IdAlbumuNavigation.Tytul}" Width="150"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Column="1" Margin="10">
+                        <TextBlock Text="Tytuł Utworu:" FontWeight="Bold"/>
+                        <TextBox x:Name="txtTytulUtworu" Margin="0,5,0,10" Height="25"/>
+                        <TextBlock Text="Wybierz Album:" FontWeight="Bold"/>
+                        <ComboBox x:Name="cmbAlbumUtworu" Margin="0,5,0,15" DisplayMemberPath="Tytul" SelectedValuePath="IdAlbumu" Height="25"/>
+                        <Button Content="Zapisz Nowy" Click="BtnDodajUtwor_Click" Background="#D4EDDA" Margin="0,0,0,5" Height="30"/>
+                        <Button Content="Zaktualizuj" Click="BtnEdytujUtwor_Click" Background="#D1ECF1" Margin="0,0,0,5" Height="30"/>
+                        <Button Content="Usuń" Click="BtnUsunUtwor_Click" Background="#F8D7DA" Height="30"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="📀 Formaty" Padding="15">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+                    <DataGrid x:Name="dgFormaty" AutoGenerateColumns="False" IsReadOnly="True" SelectionChanged="dgFormaty_SelectionChanged" Margin="0,0,10,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding IdFormatu}" Width="50"/>
+                            <DataGridTextColumn Header="Typ Nośnika (np. CD, Winyl)" Binding="{Binding TypNosnika}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Column="1" Margin="10">
+                        <TextBlock Text="Typ Nośnika:" FontWeight="Bold"/>
+                        <TextBox x:Name="txtTypNosnika" Margin="0,5,0,15" Height="25"/>
+                        <Button Content="Zapisz Nowy" Click="BtnDodajFormat_Click" Background="#D4EDDA" Margin="0,0,0,5" Height="30"/>
+                        <Button Content="Zaktualizuj" Click="BtnEdytujFormat_Click" Background="#D1ECF1" Margin="0,0,0,5" Height="30"/>
+                        <Button Content="Usuń" Click="BtnUsunFormat_Click" Background="#F8D7DA" Height="30"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="👥 Klienci (Pożyczający)" Padding="15">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+                    <DataGrid x:Name="dgPozyczajacy" AutoGenerateColumns="False" IsReadOnly="True" SelectionChanged="dgPozyczajacy_SelectionChanged" Margin="0,0,10,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding IdPozyczajacego}" Width="50"/>
+                            <DataGridTextColumn Header="Imię" Binding="{Binding Imie}" Width="*"/>
+                            <DataGridTextColumn Header="Nazwisko" Binding="{Binding Nazwisko}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Column="1" Margin="10">
+                        <TextBlock Text="Imię:" FontWeight="Bold"/>
+                        <TextBox x:Name="txtImie" Margin="0,5,0,10" Height="25"/>
+                        <TextBlock Text="Nazwisko:" FontWeight="Bold"/>
+                        <TextBox x:Name="txtNazwisko" Margin="0,5,0,15" Height="25"/>
+                        <Button Content="Zapisz Nowego" Click="BtnDodajKlienta_Click" Background="#D4EDDA" Margin="0,0,0,5" Height="30"/>
+                        <Button Content="Zaktualizuj" Click="BtnEdytujKlienta_Click" Background="#D1ECF1" Margin="0,0,0,5" Height="30"/>
+                        <Button Content="Usuń" Click="BtnUsunKlienta_Click" Background="#F8D7DA" Height="30"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="📦 Magazyn Egzemplarzy" Padding="15">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+                    <DataGrid x:Name="dgEgzemplarze" AutoGenerateColumns="False" IsReadOnly="True" SelectionChanged="dgEgzemplarze_SelectionChanged" Margin="0,0,10,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Nr Egz." Binding="{Binding IdEgzemplarza}" Width="60"/>
+                            <DataGridTextColumn Header="Tytuł Albumu" Binding="{Binding IdAlbumuNavigation.Tytul}" Width="*"/>
+                            <DataGridTextColumn Header="Format" Binding="{Binding IdFormatuNavigation.TypNosnika}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Column="1" Margin="10">
+                        <TextBlock Text="Wybierz Album:" FontWeight="Bold"/>
+                        <ComboBox x:Name="cmbAlbumEgz" Margin="0,5,0,10" DisplayMemberPath="Tytul" SelectedValuePath="IdAlbumu" Height="25"/>
+                        <TextBlock Text="Wybierz Format Nośnika:" FontWeight="Bold"/>
+                        <ComboBox x:Name="cmbFormatEgz" Margin="0,5,0,15" DisplayMemberPath="TypNosnika" SelectedValuePath="IdFormatu" Height="25"/>
+                        <Button Content="Dodaj Egzemplarz do Magazynu" Click="BtnDodajEgzemplarz_Click" Background="#D4EDDA" Margin="0,0,0,5" Height="30"/>
+                        <Button Content="Usuń Egzemplarz z Bazy" Click="BtnUsunEgzemplarz_Click" Background="#F8D7DA" Height="30"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="🤝 Wypożyczenia" Padding="15">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <DataGrid x:Name="dgWypozyczenia" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,0,10,0" SelectionChanged="dgWypozyczenia_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding IdWypozyczenia}" Width="40"/>
+
+                            <DataGridTextColumn Header="Osoba Pożyczająca" Width="140">
+                                <DataGridTextColumn.Binding>
+                                    <MultiBinding StringFormat="{}{0} {1}">
+                                        <Binding Path="IdPozyczajacegoNavigation.Imie" />
+                                        <Binding Path="IdPozyczajacegoNavigation.Nazwisko" />
+                                    </MultiBinding>
+                                </DataGridTextColumn.Binding>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Wypożyczony Egzemplarz" Width="180">
+                                <DataGridTextColumn.Binding>
+                                    <MultiBinding StringFormat="{}{0} ({1})">
+                                        <Binding Path="IdEgzemplarzaNavigation.IdAlbumuNavigation.Tytul" />
+                                        <Binding Path="IdEgzemplarzaNavigation.IdFormatuNavigation.TypNosnika" />
+                                    </MultiBinding>
+                                </DataGridTextColumn.Binding>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Wydano" Binding="{Binding DataWydania}" Width="90"/>
+                            <DataGridTextColumn Header="Data Zwrotu" Binding="{Binding RzeczywistaDataZwrotu, TargetNullValue='--- Wypożyczone ---'}" Width="130"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Column="1" Margin="10">
+                        <TextBlock Text="Wybierz Klienta:" FontWeight="Bold"/>
+                        <ComboBox x:Name="cmbPozyczajacy" Margin="0,5,0,10" SelectedValuePath="IdPozyczajacego" Height="25">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock>
+                                        <TextBlock.Text>
+                                            <MultiBinding StringFormat="{}{0} {1}">
+                                                <Binding Path="Imie"/>
+                                                <Binding Path="Nazwisko"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+
+                        <TextBlock Text="Wybierz Egzemplarz z Magazynu:" FontWeight="Bold"/>
+                        <ComboBox x:Name="cmbEgzemplarz" Margin="0,5,0,15" SelectedValuePath="IdEgzemplarza" Height="25">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock>
+                                        <TextBlock.Text>
+                                            <MultiBinding StringFormat="{}{0} ({1}) - Nr: {2}">
+                                                <Binding Path="IdAlbumuNavigation.Tytul"/>
+                                                <Binding Path="IdFormatuNavigation.TypNosnika"/>
+                                                <Binding Path="IdEgzemplarza"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+
+                        <Button Content="Wydaj Płytę (Dzisiejsza Data)" Click="BtnWypozycz_Click" Background="#D4EDDA" Margin="0,0,0,15" Height="35" FontWeight="Bold"/>
+                        <Button Content="Odnotuj Zwrot Wybranej Płyty" Click="BtnZwroc_Click" Background="#FFE2E3E5" Height="35" FontWeight="Bold"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>
